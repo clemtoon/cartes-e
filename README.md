@@ -1,4 +1,4 @@
-# Whatstock e
+# MaxStock
 
 Suivi d'une collection de cartes Pokémon **japonaises de la série e** (E1 à E5) : achats, binder, ventes et marges.
 L'app est une seule page (`index.html`) servie par GitHub Pages, installable sur l'écran d'accueil du téléphone.

@@ -1,6 +1,6 @@
 # Garde la base Supabase éveillée : le plan gratuit met en pause un projet après ~7 jours sans activité.
 # Une requête par jour suffit. Elle n'utilise pas la clé de l'app : la base vérifie la clé (requête réelle), puis refuse.
-name: Base éveillée (Whatstock e)
+name: Base éveillée (MaxStock)
 on:
   schedule:
     - cron: '17 6 * * *'

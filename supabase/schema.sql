@@ -1,4 +1,4 @@
--- Base Supabase de Whatstock e (cartes japonaises de la série e). Projet Supabase à part, sans lien avec mes-cartes.
+-- Base Supabase de MaxStock (cartes japonaises de la série e). Projet Supabase à part, sans lien avec mes-cartes.
 -- À coller une fois dans l'éditeur SQL d'un projet neuf. Puis enregistrer l'empreinte de la clé de l'app (voir en bas).
 --
 -- Principe : la table n'est lisible par personne de l'extérieur (RLS sans règle, aucun droit pour anon).
