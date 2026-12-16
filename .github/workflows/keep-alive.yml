@@ -1,0 +1,20 @@
+# Garde la base Supabase éveillée : le plan gratuit met en pause un projet après ~7 jours sans activité.
+# Une requête par jour suffit. Elle n'utilise pas la clé de l'app : la base vérifie la clé (requête réelle), puis refuse.
+name: Base éveillée
+on:
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Interroger la base
+        run: |
+          r=$(curl -sS --retry 3 --retry-delay 20 -X POST 'https://kgxxqzmpqseaukqybikt.supabase.co/rest/v1/rpc/api' \
+            -H 'Content-Type: application/json' -H 'apikey: sb_publishable_MCrPiyRtaoLVGOaCpLfQWQ_2EeBnpuU' \
+            -d '{"key":"ping","action":"rows","args":[]}')
+          echo "$r"
+          # La base doit répondre « Clé invalide » : toute autre réponse (projet en pause, erreur) fait échouer le robot, et GitHub prévient par e-mail.
+          echo "$r" | grep -q '"auth" *: *true'
