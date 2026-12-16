@@ -855,7 +855,7 @@
 <div class="hero">
   <div class="brand">
     <img src="icon-96.png" alt="">
-    <div><h1 class="multi" aria-label="Whatstock"><span>W</span><span>h</span><span>a</span><span>t</span><span>s</span><span>t</span><span>o</span><span>c</span><span>k</span><span>e</span></h1><p id="sub">Chargement…</p></div>
+    <div><h1 class="multi" aria-label="Whatstock"><span>W</span><span>h</span><span>a</span><span>t</span><span>s</span><span>t</span><span>o</span><span>c</span><span>k</span>&nbsp;<span>e</span></h1><p id="sub">Chargement…</p></div>
     <button class="refresh" id="refresh" aria-label="Actualiser"><span class="pb"></span></button>
   </div>
   <button class="binderBtn" data-f="binder"><span class="bbIco" aria-hidden="true"><i></i><i></i><i></i></span><span class="bbTxt"><b>Mon binder</b></span><span class="bbGo" aria-hidden="true">›</span></button>
@@ -1128,9 +1128,9 @@ function load(values) {
 // (une adresse se partage ou s'affiche facilement). Elle arrive par le lien d'installation (#k=…) ou en la collant
 // une fois sur l'écran d'accès (sur iPhone, l'icône d'écran d'accueil a sa propre mémoire, séparée de Safari).
 const LS = 'e:'; // clés locales à part : mes-cartes est servie sur la même origine (clemtoon.github.io)
-const API = 'https://kgxxqzmpqseaukqybikt.supabase.co/rest/v1/rpc/api';
+const API = 'https://mbeggebcngjjcmkmnkez.supabase.co/rest/v1/rpc/api';
 // Clé publique du projet : elle ne donne accès à rien sans la clé de l'app (la table n'est lisible que par api()).
-const ANON = 'sb_publishable_MCrPiyRtaoLVGOaCpLfQWQ_2EeBnpuU';
+const ANON = 'sb_publishable_m_ruPp6Y535daWVr-KrE4g_I3M8THSc';
 const hashKey = new URLSearchParams(location.hash.slice(1)).get('k');
 if (hashKey) localStorage.setItem(LS + 'key', hashKey);
 if (location.hash) history.replaceState(null, '', location.pathname); // retire la clé de l'adresse
