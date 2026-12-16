@@ -68,12 +68,12 @@
   .bbTxt { flex: 1; min-width: 0; } .bbTxt b { display: block; font: 12px/1.4 var(--pixel); } .bbTxt small { font-size: 19px; opacity: .95; }
   .bbGo { font: 16px/1 var(--pixel); }
   .binderBtn.on .bbGo { transform: rotate(180deg); }
-  /* Dans le binder, le bouton devient « Retour aux ventes » : jaune comme une étiquette de prix, pièce € et flèche à gauche. */
+  /* Dans le binder, le bouton devient « Retour aux ventes » : jaune comme une étiquette de prix, pièce HK$ et flèche à gauche. */
   .inBinder .binderBtn { color: var(--ink); text-shadow: none; background: repeating-linear-gradient(-45deg, transparent 0 10px, rgba(27,20,48,.05) 10px 20px), linear-gradient(160deg, #ffe066, var(--jaune) 55%, #f0b92a); }
   .inBinder .binderBtn::before { border-color: rgba(27,20,48,.35); }
   .inBinder .bbIco { width: 34px; height: 34px; border-radius: 50%; background: #fff3b0; box-shadow: inset -3px -3px 0 #e0a81e; display: grid; place-items: center; }
   .inBinder .bbIco i { display: none; }
-  .inBinder .bbIco::after { content: '€'; font: 14px/1 var(--pixel); color: var(--ink); }
+  .inBinder .bbIco::after { content: '$'; font: 14px/1 var(--pixel); color: var(--ink); }
   .inBinder .bbGo { order: -1; }
   .refresh.spin { animation: spin 1s steps(8) infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
@@ -665,7 +665,7 @@
   @media (prefers-reduced-motion: reduce) { .dexTop .lens, .dexTop .led.g { animation: none; } }
   /* Vente : gros montant doré qui grimpe, pièces qui jaillissent. */
   .fxMoney { left: 0; top: 262px; width: 300px; text-align: center; opacity: 0; animation: fxMoney .45s 2.9s cubic-bezier(.3, 1.7, .5, 1) forwards; }
-  .fxAmt { display: block; font: 34px/1.1 var(--pixel); color: #ffd23f; white-space: nowrap;
+  .fxAmt { display: block; font: min(34px, 7.5vw)/1.1 var(--pixel); color: #ffd23f; white-space: nowrap;
     text-shadow: 3px 3px 0 #b8500f, 6px 6px 0 var(--ink), 0 0 24px rgba(255,210,63,.8); animation: fxGlow .5s 3.4s ease-in-out 3 alternate; }
   .fxMoney small { display: block; margin-top: 10px; font: 22px/1 'VT323', monospace; color: #7affb2; text-shadow: 2px 2px 0 var(--ink); }
   @keyframes fxMoney { from { opacity: 0; transform: scale(.2) rotate(-8deg); } to { opacity: 1; transform: none; } }
@@ -889,11 +889,11 @@
     <div class="newOnly" id="lotBox" hidden>
       <div class="lotRow">
         <label><small>Nb de cartes</small><input class="field" id="lotN" inputmode="numeric" placeholder="2 à 50" aria-label="Nombre de cartes du lot"></label>
-        <label><small>Prix du lot</small><input class="field" id="lotPrix" inputmode="decimal" placeholder="€" aria-label="Prix total du lot"></label>
+        <label><small>Prix du lot</small><input class="field" id="lotPrix" inputmode="decimal" placeholder="HK$" aria-label="Prix total du lot"></label>
       </div>
       <div class="lotRow">
-        <label><small>Frais du lot</small><input class="field" id="lotFrais" inputmode="decimal" placeholder="€" aria-label="Frais plateforme du lot entier"></label>
-        <label><small>Port du lot</small><input class="field" id="lotFdp" inputmode="decimal" placeholder="€" aria-label="Frais de port du lot entier"></label>
+        <label><small>Frais du lot</small><input class="field" id="lotFrais" inputmode="decimal" placeholder="HK$" aria-label="Frais plateforme du lot entier"></label>
+        <label><small>Port du lot</small><input class="field" id="lotFdp" inputmode="decimal" placeholder="HK$" aria-label="Frais de port du lot entier"></label>
       </div>
       <small id="lotInfo">Frais et port du lot entier : divisés entre les cartes.</small>
     </div>
@@ -919,9 +919,9 @@
       <label class="cond c-MT" title="Mint"><input type="radio" name="cond" value="MT"><span>MT</span></label><label class="cond c-NM" title="Near Mint"><input type="radio" name="cond" value="NM"><span>NM</span></label><label class="cond c-EX" title="Excellent"><input type="radio" name="cond" value="EX"><span>EX</span></label><label class="cond c-GD" title="Good"><input type="radio" name="cond" value="GD"><span>GD</span></label><label class="cond c-LP" title="Light Played"><input type="radio" name="cond" value="LP"><span>LP</span></label><label class="cond c-PL" title="Played"><input type="radio" name="cond" value="PL"><span>PL</span></label><label class="cond c-PO" title="Poor"><input type="radio" name="cond" value="PO"><span>PO</span></label>
     </div>
     <div class="row3 prices">
-      <label><small>Achat</small><input class="field" name="achat" inputmode="decimal" placeholder="€" aria-label="Prix d'achat" required></label>
-      <label><small>Frais</small><input class="field" name="frais" inputmode="decimal" placeholder="€" aria-label="Frais plateforme"></label>
-      <label><small>Port</small><input class="field" name="fdp" inputmode="decimal" placeholder="€" aria-label="Frais de port"></label>
+      <label><small>Achat</small><input class="field" name="achat" inputmode="decimal" placeholder="HK$" aria-label="Prix d'achat" required></label>
+      <label><small>Frais</small><input class="field" name="frais" inputmode="decimal" placeholder="HK$" aria-label="Frais plateforme"></label>
+      <label><small>Port</small><input class="field" name="fdp" inputmode="decimal" placeholder="HK$" aria-label="Frais de port"></label>
     </div>
     <details class="more" id="more"><summary>Date, vendeur et note</summary><div class="moreIn">
     <input class="field" name="date" type="date" aria-label="Date d'achat">
@@ -935,7 +935,7 @@
     <input class="field" name="note" maxlength="300" placeholder="Note (ex. rayure)" aria-label="Note" autocomplete="off">
     </div></details>
     <div class="rowSale editOnly">
-      <label><small>Vendu (net)</small><input class="field" name="vente" inputmode="decimal" placeholder="€" aria-label="Prix de vente net"></label>
+      <label><small>Vendu (net)</small><input class="field" name="vente" inputmode="decimal" placeholder="HK$" aria-label="Prix de vente net"></label>
       <label><small>Date de vente</small><input class="field" name="soldOn" type="date" aria-label="Date de vente"></label>
     </div>
     <button class="btn" type="submit" id="submitBtn">Ajouter la carte</button>
@@ -1090,8 +1090,10 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 function num(v) { return parseFloat(String(v || '').replace(/[^\d,.-]/g, '').replace(',', '.')) || 0; }
 const CONDS = [["MT","Mint"],["NM","Near Mint"],["EX","Excellent"],["GD","Good"],["LP","Light Played"],["PL","Played"],["PO","Poor"]]; // état de la carte, échelle Cardmarket
 const CONDNAME = Object.fromEntries(CONDS);
-const money = (n, d = 2) => n.toLocaleString('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d }).replace(/[\s\u202f]/g, '<i class="th"></i>') + ' €'; // HTML : à mettre en innerHTML
+const money = (n, d = 2) => n.toLocaleString('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d }).replace(/[\s\u202f]/g, '<i class="th"></i>') + ' HK$'; // HTML : à mettre en innerHTML
 const eur = v => (v === '' || v == null) ? '–' : money(num(v), /[.,]/.test(v) ? 2 : 0);
+// Tuiles étroites sous chaque carte : le montant seul (les HKD ont plus de chiffres que les euros), la devise est dans la ligne du total.
+const bare = html => html.replace(' HK$', '');
 
 let data = [];
 // Un chiffre qui change défile de l'ancienne à la nouvelle valeur (une fois affiché ; au premier affichage, directement).
@@ -1244,7 +1246,7 @@ const dec2 = n => n.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumF
 function setSale(r, vente) {
   const cost = num(r[C.total]), v = num(vente);
   r[C.vente] = vente;
-  r[C.marge] = vente === '' ? '' : r[C.total] === '…' ? '…' : dec2(v - cost) + ' €';
+  r[C.marge] = vente === '' ? '' : r[C.total] === '…' ? '…' : dec2(v - cost) + ' HK$';
   r[C.margePct] = vente === '' || !cost ? (vente === '' ? '' : '…') : ((v - cost) / cost * 100).toLocaleString('fr-FR', { maximumFractionDigits: 1 }) + '%';
 }
 // Ligne affichée tout de suite à partir du formulaire ; les objectifs +15/30/50 % attendent le calcul du Sheet (« … »).
@@ -1293,16 +1295,16 @@ function card({ r, uid, sold, tab, dup }) {
       <div class="total"><small class="l">Coût total</small><b>${eur(r[C.total])}</b></div>
     </div>` : ''}
     ${keep ? '' : `<div class="targets${sold ? '' : ' four'}">${sold ? `
-      <div class="t sale"><small>Vendu</small><b>${eur(r[C.vente])}</b></div>
-      <div class="t" style="${ms}"><small>Marge</small><b>${eur(r[C.marge])}</b></div>
+      <div class="t sale"><small>Vendu</small><b>${bare(eur(r[C.vente]))}</b></div>
+      <div class="t" style="${ms}"><small>Marge</small><b>${bare(eur(r[C.marge]))}</b></div>
       <div class="t" style="${ms}"><small>Marge %</small><b>${esc(r[C.margePct] || '–')}</b></div>` : `
-      <div class="t cost"><small>Coût</small><b>${r[C.total] ? money(Math.ceil(num(r[C.total]) - 1e-9) || 0, 0) : '–'}</b></div>
-      <div class="t t1"><small>+15 %</small><b>${eur(r[C.p15])}</b></div>
-      <div class="t t2"><small>+30 %</small><b>${eur(r[C.p30])}</b></div>
-      <div class="t t3"><small>+50 %</small><b>${eur(r[C.p50])}</b></div>`}
+      <div class="t cost"><small>Coût</small><b>${r[C.total] ? bare(money(Math.ceil(num(r[C.total]) - 1e-9) || 0, 0)) : '–'}</b></div>
+      <div class="t t1"><small>+15 %</small><b>${bare(eur(r[C.p15]))}</b></div>
+      <div class="t t2"><small>+30 %</small><b>${bare(eur(r[C.p30]))}</b></div>
+      <div class="t t3"><small>+50 %</small><b>${bare(eur(r[C.p50]))}</b></div>`}
     </div>`}${sold || keep ? '' : `
     <form class="sell" data-uid="${esc(uid)}">
-      <input name="price" inputmode="decimal" placeholder="Prix net €" aria-label="Prix de vente net : ${esc(r[C.name])}" required>
+      <input name="price" inputmode="decimal" placeholder="Prix net HK$" aria-label="Prix de vente net : ${esc(r[C.name])}" required>
       <button class="btn" aria-label="Vendu : ${esc(r[C.name])}">Vendu</button>
     </form>`}
   </div>`;
@@ -1439,7 +1441,7 @@ function stats() {
       ${months.length ? `<div class="cols">${chrono.map((m, i) => `<div class="col${m.marge === best && best > 0 ? ' best' : ''}" title="${esc(label(m.d))} : ${m.n} vente${m.n > 1 ? 's' : ''}">
         <span class="cv">${Math.round(m.marge)}</span>
         <div class="cbar${m.marge < 0 ? ' neg' : ''}" style="height:${Math.max(3, Math.abs(m.marge) / max * 100).toFixed(1)}%;animation-delay:${i * 60}ms"></div>
-        <span class="cm">${esc(m.d.toLocaleDateString('fr-FR', { month: 'short' }).replace('.', ''))}</span></div>`).join('')}</div><p class="cnote">Marge en € par mois de vente · meilleur mois en or</p>` : '<p class="empty">Les prochaines ventes apparaîtront ici avec leur date.</p>'}
+        <span class="cm">${esc(m.d.toLocaleDateString('fr-FR', { month: 'short' }).replace('.', ''))}</span></div>`).join('')}</div><p class="cnote">Marge en HK$ par mois de vente · meilleur mois en or</p>` : '<p class="empty">Les prochaines ventes apparaîtront ici avec leur date.</p>'}
     </div>
     <div class="panel">
       <h3>Cartes qui dorment <img class="h3zz" src="${sprite(143)}" alt=""></h3>
@@ -1855,10 +1857,10 @@ function lotLabels() {
   $('formTitle').textContent = editing ? $('formTitle').textContent : lotMode && n ? `Lot · carte ${k} / ${n}` : 'Nouvelle carte';
   if (!editing) $('submitBtn').textContent = lotMode && n ? `Ajouter la carte ${k} / ${n}` : 'Ajouter la carte';
   const prix = $('lotPrix').value.trim(), fr = num($('lotFrais').value), fd = num($('lotFdp').value);
-  const part = n && (fr || fd) ? ' Par carte : ' + [fr && 'frais ' + toField(fr / n) + ' €', fd && 'port ' + toField(fd / n) + ' €'].filter(Boolean).join(', ') + '.' : '';
+  const part = n && (fr || fd) ? ' Par carte : ' + [fr && 'frais ' + toField(fr / n) + ' HK$', fd && 'port ' + toField(fd / n) + ' HK$'].filter(Boolean).join(', ') + '.' : '';
   const w = lotW(), cote = w && vt.v[k - 1];
-  $('lotInfo').textContent = (n ? n + ' cartes' + (prix ? ' · ' + prix + ' € le lot' : '') + '.' : 'Frais et port du lot entier : divisés entre les cartes.') + part
-    + (w ? ' Prix réparti selon la cote Cardmarket' + (cote ? ' (cette carte : ' + toField(cote) + ' €).' : ' (cette carte : inconnue, cote moyenne).') : '');
+  $('lotInfo').textContent = (n ? n + ' cartes' + (prix ? ' · ' + prix + ' HK$ le lot' : '') + '.' : 'Frais et port du lot entier : divisés entre les cartes.') + part
+    + (w ? ' Prix réparti selon la cote Cardmarket' + (cote ? ' (cette carte : ' + toField(cote) + ' HK$).' : ' (cette carte : inconnue, cote moyenne).') : '');
 }
 addForm.addEventListener('touchmove', e => { if (addForm.scrollHeight <= addForm.clientHeight + 1 && e.cancelable && !e.target.closest('#ac, .pres')) e.preventDefault(); }, { passive: false });
 document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => { if (!lot) setMode(b.dataset.mode); }));
@@ -2129,7 +2131,7 @@ function fx(kind, r, n = 1) {
       <path d="M45 140 V112 H255 V140" fill="none" stroke="#9a96a8" stroke-width="5"/><path class="flow" d="M45 140 V112 H255 V140" fill="none" stroke="#fff" stroke-width="3"/></svg>
       <div class="gb l"><div class="gbScr"></div></div><div class="gb r"><div class="gbScr">${pic()}</div></div>${pic()}
       <div class="fxRide"><div class="fxSpin fxBall">${ballSvg()}</div></div>
-      <div class="fxMoney"><b class="fxAmt">+0 €</b>${marge ? `<small>${esc(marge)} de marge</small>` : ''}</div>${
+      <div class="fxMoney"><b class="fxAmt">+0 HK$</b>${marge ? `<small>${esc(marge)} de marge</small>` : ''}</div>${
       Array.from({ length: 16 }, (_, i) => `<i class="coin" style="--x:${Math.round(Math.cos(i / 16 * 6.28) * (70 + i % 3 * 30))}px;--y:${Math.round(-60 - (i % 4) * 28)}px;--d:${2.95 + (i % 5) * .05}s"></i>`).join('')}`;
     const pct = num(r[C.total]) ? (num(price) - num(r[C.total])) / num(r[C.total]) : 0;
     if (pct > .5) scene += Array.from({ length: 36 }, (_, i) => { const a = Math.random() * Math.PI * 2, d = 90 + Math.random() * 120;

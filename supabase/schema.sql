@@ -95,7 +95,7 @@ create or replace function private.rows() returns jsonb language sql stable set 
       private.gen(c.achat), private.gen(c.frais), private.gen(c.fdp), private.dec2(c.total),
       round(c.total * 1.15)::text, round(c.total * 1.3)::text, round(c.total * 1.5)::text,
       private.gen(c.vente),
-      case when c.vente is null then '' else private.dec2(c.vente - c.total) || ' €' end,
+      case when c.vente is null then '' else private.dec2(c.vente - c.total) || ' HK$' end,
       case when c.vente is null or c.total = 0 then ''
            else replace(to_char(round((c.vente - c.total) / c.total * 100, 1), 'FM9999990.0'), '.', ',') || '%' end,
       coalesce(c.img, ''), coalesce(c.seller, ''), c.uid, coalesce(to_char(c.sold_on, 'DD/MM/YYYY'), ''),
