@@ -8,7 +8,7 @@
 // - Les images de cartes et les sprites Pokémon : gardés ici pour toujours (elles ne changent jamais). Le cache du navigateur ne suffit pas :
 //   sur iPhone, l'app d'écran d'accueil a le sien, petit et souvent vidé, d'où des photos retéléchargées à chaque ouverture.
 // Noms à part : mes-cartes est servie sur la même origine et ses caches ne doivent pas être touchés.
-const CACHE = 'maxstock-v1', IMG = 'maxstock-img';
+const CACHE = 'maxstock-v2', IMG = 'maxstock-img';
 const SHELL = ['./', 'index.html', 'icon-180.png', 'icon-96.png', 'ed1.png', 'e.json', 'dex-fr.json', 'fonts/vt323.woff2', 'fonts/press-start-2p.woff2'];
 
 self.addEventListener('install', e => {
