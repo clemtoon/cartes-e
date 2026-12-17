@@ -399,7 +399,8 @@
   /* Pokémon sans carte : sprite en gris, n° et nom, comme une case vide du Pokédex. */
   .pocket.missP { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border: 2px dashed rgba(255,236,200,.28);
     background: rgba(0,0,0,.22); color: rgba(255,236,200,.55); font-family: 'VT323', monospace; text-align: center; }
-  .missImg { width: 62%; image-rendering: pixelated; filter: grayscale(1) brightness(.75) contrast(.8); opacity: .55; }
+  .pocket.missC { padding: 0; border-style: dashed; background: rgba(0,0,0,.22); }
+  .pocket.missC .cardImg { filter: grayscale(1) brightness(.7); opacity: .4; }
   .missNo { font: 7px/1 var(--pixel); } .missName { font-size: 15px; line-height: 1; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0 3px; }
   .pocket.emptyP { border-style: dashed; border-color: rgba(255,255,255,.07); background: none; }
   .pocket img.cardImg { width: 100%; height: 100%; object-fit: contain; border-radius: 3px; display: block; } /* carte entière, jamais rognée */
@@ -1549,7 +1550,7 @@ function render() {
   if (filter === 'binder') {
     wireBinderFilters();
     document.querySelectorAll('[data-miss]').forEach(b => b.addEventListener('click', () => { // carte manquante : l'ajouter au binder
-      openSheet(true); el.name.value = DEX[b.dataset.miss - 1]; el.name.dispatchEvent(new Event('input'));
+      openSheet(true); el.name.value = b.dataset.name; el.name.dispatchEvent(new Event('input')); manualPick = true; setPicked(b.dataset.miss);
     }));
   }
   });
@@ -1581,15 +1582,15 @@ function binderView(list, missing) {
     (groups[g] = groups[g] || []).push({ x, n: +p[1] || 0, t, ti: t ? TYPE_ORDER.indexOf(t) : 99, d: d || 999, si: WIZ.indexOf(p[0]) });
   }
   if (missing) {
-    const have = new Set([...groups.g1 || [], ...groups.g2 || []].map(c => c.d));
-    for (let d = 1; d <= 251; d++) if (!have.has(d)) {
-      const t = dexType(d), g = d <= 151 ? 'g1' : 'g2';
-      (groups[g] = groups[g] || []).push({ miss: d, t, ti: TYPE_ORDER.indexOf(t), d, si: -1, n: 0 });
+    const have = new Set(list.map(x => x.r[C.img]));
+    for (const [path, name] of wizName) if (!have.has(path)) { // toute carte de toutes les séries, grisée tant qu'on ne l'a pas
+      const p = path.split('/').slice(-2), t = (WIZ_TYPES[p[0]] || {})[p[1]] || '', d = dexOf(name), g = !d ? (t ? 'tr' : 'autres') : d <= 151 ? 'g1' : 'g2';
+      (groups[g] = groups[g] || []).push({ miss: path, name, t, ti: t ? TYPE_ORDER.indexOf(t) : 99, d: d || 999, si: WIZ.indexOf(p[0]), n: +p[1] || 0 });
     }
   }
   const order = ['g1', 'g2', 'tr', 'autres'].filter(id => groups[id]);
-  const missPocket = d => `<button class="pocket missP" data-miss="${d}" aria-label="${DEX[d - 1]} : pas encore de carte, en ajouter une">
-    <img class="missImg" src="${sprite(d)}" alt="" loading="lazy"><span class="missNo">N°${String(d).padStart(3, '0')}</span><span class="missName">${DEX[d - 1]}</span></button>`;
+  const missPocket = c => `<button class="pocket missC" data-miss="${esc(c.miss)}" data-name="${esc(c.name)}" aria-label="${esc(c.name)} : pas encore de carte, en ajouter une">
+    <img class="cardImg" src="${imgUrl(c.miss)}" alt="" loading="lazy"><span class="pMarks">${mark(c.miss.split('/').slice(-2)[0])}</span></button>`;
   // Série de la carte (E1 à E5 et VS1, TCGdex n'a pas leurs symboles) et point de l'état.
   const mark = set => WIZ.includes(set) ? `<span class="pSet" title="${esc(setNames[set] || set)}">${set}</span>` : '';
   // Versions manquantes, sur tout le binder : ED1 (cartes qui en ont), holo (même carte en double dans la série : celle de rareté H est l'holo)
@@ -1624,7 +1625,7 @@ function binderView(list, missing) {
       const head = `<div><b>${title}</b><small>${size && missing ? `${region} · ${species} / ${size} Pokémon` : nb}</small></div>`;
       return `<div class="bTab">${head}</div>${
         pages.map(p => `<section class="bPage"><div class="bGrid">${
-          p.cards.map(c => c.x ? pocket(c.x) : missPocket(c.miss)).join('') + '<span class="pocket emptyP"></span>'.repeat(9 - p.cards.length)}</div><div class="bPageNo">${p.t && TCG_TYPE[p.t] ? TCG_TYPE[p.t] + ' · ' : ''}page ${++pageNo} / ${total}</div></section>`).join('')}`;
+          p.cards.map(c => c.x ? pocket(c.x) : missPocket(c)).join('') + '<span class="pocket emptyP"></span>'.repeat(9 - p.cards.length)}</div><div class="bPageNo">${p.t && TCG_TYPE[p.t] ? TCG_TYPE[p.t] + ' · ' : ''}page ${++pageNo} / ${total}</div></section>`).join('')}`;
     }).join('')
   }</div>`;
 }
